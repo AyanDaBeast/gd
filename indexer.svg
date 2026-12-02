@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" role="img" aria-labelledby="title desc">
+  <title id="title">HTML Runner</title>
+  <desc id="desc">A browser-style HTML code runner icon</desc>
+
+  <defs>
+    <linearGradient id="background" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#111827"/>
+      <stop offset="1" stop-color="#1E293B"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-opacity=".25"/>
+    </filter>
+  </defs>
+
+  <rect width="800" height="600" rx="40" fill="url(#background)"/>
+  <rect x="70" y="70" width="660" height="460" rx="24" fill="#FFFFFF" filter="url(#shadow)"/>
+
+  <rect x="70" y="70" width="660" height="58" rx="24" fill="#F1F5F9"/>
+  <rect x="70" y="104" width="660" height="24" fill="#F1F5F9"/>
+
+  <circle cx="104" cy="99" r="8" fill="#EF4444"/>
+  <circle cx="132" cy="99" r="8" fill="#F59E0B"/>
+  <circle cx="160" cy="99" r="8" fill="#22C55E"/>
+
+  <rect x="190" y="87" width="480" height="24" rx="12" fill="#E2E8F0"/>
+  <circle cx="208" cy="99" r="5" fill="#94A3B8"/>
+  <rect x="220" y="96" width="330" height="6" rx="3" fill="#CBD5E1"/>
+
+  <rect x="70" y="128" width="660" height="402" rx="24" fill="#FFFFFF"/>
+  <rect x="70" y="128" width="660" height="402" rx="24" fill="none" stroke="#E2E8F0" stroke-width="2"/>
+
+  <rect x="70" y="128" width="330" height="402" rx="24" fill="#0F172A"/>
+  <rect x="70" y="506" width="330" height="24" fill="#0F172A"/>
+
+  <g fill="#64748B" font-family="monospace" font-size="20">
+    <text x="115" y="175">&lt;html&gt;</text>
+    <text x="115" y="210">&lt;body&gt;</text>
+  </g>
+
+  <g font-family="monospace" font-size="20">
+    <text x="145" y="245" fill="#38BDF8">&lt;h1&gt;</text>
+    <text x="205" y="245" fill="#F8FAFC">Hello</text>
+    <text x="265" y="245" fill="#38BDF8">&lt;/h1&gt;</text>
+
+    <text x="145" y="280" fill="#A78BFA">&lt;button&gt;</text>
+    <text x="245" y="280" fill="#F8FAFC">Run</text>
+    <text x="290" y="280" fill="#A78BFA">&lt;/button&gt;</text>
+
+    <text x="115" y="315" fill="#64748B">&lt;/body&gt;</text>
+    <text x="115" y="350" fill="#64748B">&lt;/html&gt;</text>
+  </g>
+
+  <rect x="430" y="205" width="270" height="72" rx="16" fill="#F8FAFC" stroke="#E2E8F0" stroke-width="2"/>
+  <text x="455" y="250" fill="#0F172A" font-family="Arial, sans-serif" font-size="28" font-weight="700">Hello</text>
+
+  <rect x="430" y="300" width="130" height="56" rx="14" fill="#2563EB"/>
+  <polygon points="486,316 486,340 504,328" fill="#FFFFFF"/>
+  <text x="520" y="337" fill="#FFFFFF" font-family="Arial, sans-serif" font-size="22" font-weight="700">Run</text>
+
+  <rect x="430" y="390" width="270" height="74" rx="16" fill="#ECFDF5" stroke="#BBF7D0" stroke-width="2"/>
+  <circle cx="458" cy="427" r="10" fill="#22C55E"/>
+  <path d="M453 427l4 4 8-9" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="478" y="435" fill="#166534" font-family="Arial, sans-serif" font-size="20" font-weight="600">Success</text>
+</svg>
