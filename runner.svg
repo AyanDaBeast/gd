@@ -1,15 +1,67 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta http-equiv="refresh" content="0; url=https://cdn.jsdelivr.net/gh/Ale7208/geometry-dash-wasm@4fd7c3c3176cf4063174cc467135772231c847c6/index.html">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Geometry Dash Player</title>
-  <script>
-    location.replace("https://cdn.jsdelivr.net/gh/Ale7208/geometry-dash-wasm@4fd7c3c3176cf4063174cc467135772231c847c6/index.html");
-  </script>
-</head>
-<body>
-  <a href="https://cdn.jsdelivr.net/gh/Ale7208/geometry-dash-wasm@4fd7c3c3176cf4063174cc467135772231c847c6/index.html">Open Geometry Dash</a>
-</body>
-</html>
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xhtml="http://www.w3.org/1999/xhtml"
+     width="100%" height="100%" viewBox="0 0 1280 720">
+  <title>HTML Runner</title>
+
+  <foreignObject x="0" y="0" width="1280" height="720">
+    <xhtml:div xmlns="http://www.w3.org/1999/xhtml"
+      style="width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;margin:0;background:#0f172a;color:#fff;font:20px sans-serif">
+      Loading HTML...
+    </xhtml:div>
+  </foreignObject>
+
+  <script><![CDATA[
+    (async function () {
+      "use strict";
+
+      var owner = "AyanDaBeast";
+      var repo = "gd";
+
+      function validSha(value) {
+        return /^[0-9a-f]{40}$/i.test(String(value || "").trim());
+      }
+
+      async function getCommitSha() {
+        var response = await fetch(
+          "https://api.github.com/repos/" + owner + "/" + repo + "/commits/main",
+          { cache: "no-store", headers: { "Accept": "application/vnd.github.sha" } }
+        );
+        if (!response.ok) throw new Error("GitHub returned HTTP " + response.status);
+
+        var sha = (await response.text()).trim();
+        if (!validSha(sha)) throw new Error("Could not determine the repository commit");
+        return sha;
+      }
+
+      try {
+        var sha = await getCommitSha();
+        var base = "https://cdn.jsdelivr.net/gh/" + owner + "/" + repo + "@" + sha + "/";
+        var response = await fetch(base + "index.html", { cache: "no-store" });
+        if (!response.ok) throw new Error("index.html returned HTTP " + response.status);
+
+        var html = await response.text();
+
+        if (/<base\b/i.test(html)) {
+          html = html.replace(/<base\b[^>]*>/i, '<base href="' + base + '">');
+        } else if (/<!doctype|<html/i.test(html)) {
+          html = html.replace(/<head([^>]*)>/i,
+            '<head$1><meta charset="utf-8"><base href="' + base + '">');
+        } else {
+          html = "<!doctype html><html><head><meta charset=\"utf-8\"><base href=\"" +
+            base + "\"></head><body>" + html + "</body></html>";
+        }
+
+        var blobUrl = URL.createObjectURL(new Blob([html], {
+          type: "text/html;charset=utf-8"
+        }));
+
+        window.location.replace(blobUrl);
+      } catch (error) {
+        var box = document.querySelector("div");
+        if (box) box.textContent = "Failed to run HTML: " + error.message;
+        console.error(error);
+      }
+    })();
+  ]]></script>
+</svg>
