@@ -3,69 +3,97 @@
      xmlns:xhtml="http://www.w3.org/1999/xhtml"
      width="100%" height="100%" viewBox="0 0 1280 720">
   <title>Geometry Dash Webport</title>
-  <foreignObject x="0" y="0" width="100%" height="100%">
-    <xhtml:div xmlns="http://www.w3.org/1999/xhtml"
-               style="width:100vw;height:100vh;margin:0;display:grid;place-items:center;background:#111;color:#fff;font:16px sans-serif">
-      Loading Geometry Dash…
+
+  <foreignObject x="0" y="0" width="1280" height="720">
+    <xhtml:div xmlns="http://www.w3.org/1999/xhtml" id="loading"
+      style="width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;margin:0;background:#111;color:#fff;font:20px sans-serif">
+      Loading Geometry Dash...
     </xhtml:div>
   </foreignObject>
-  <script><![CDATA[
-    // jsDelivr serves .html files as plain text. Fetch index.html and open a
-    // real text/html Blob, the same approach used by Sipher's game launcher.
-    (async function () {
-      const REPO = "AyanDaBeast/gd";
-      const SHA_KEY = "gd.svg.commit";
 
-      async function latestSha() {
+  <script><![CDATA[
+    (async function () {
+      "use strict";
+
+      var owner = "AyanDaBeast";
+      var repo = "gd";
+      var cacheKey = "gd-runner-commit";
+
+      function validSha(value) {
+        return /^[0-9a-f]{40}$/i.test(String(value || "").trim());
+      }
+
+      async function getExactCommit() {
         try {
-          const saved = JSON.parse(localStorage.getItem(SHA_KEY) || "null");
-          if (saved && Date.now() - saved.at < 300000 && /^[0-9a-f]{40}$/.test(saved.sha)) {
-            return saved.sha;
+          var cached = JSON.parse(localStorage.getItem(cacheKey) || "null");
+          if (cached && Date.now() - cached.time < 300000 && validSha(cached.sha)) {
+            return cached.sha;
           }
         } catch (_) {}
 
-        const response = await fetch("https://api.github.com/repos/" + REPO + "/commits/main", {
-          cache: "no-store",
-          headers: { Accept: "application/vnd.github.sha" }
-        });
-        if (!response.ok) throw new Error("GitHub HTTP " + response.status);
-        const sha = (await response.text()).trim();
-        if (!/^[0-9a-f]{40}$/.test(sha)) throw new Error("Invalid commit id");
-        try { localStorage.setItem(SHA_KEY, JSON.stringify({ sha: sha, at: Date.now() })); } catch (_) {}
+        var response = await fetch(
+          "https://api.github.com/repos/" + owner + "/" + repo + "/commits/main",
+          { cache: "no-store", headers: { "Accept": "application/vnd.github.sha" } }
+        );
+        if (!response.ok) throw new Error("GitHub returned HTTP " + response.status);
+
+        var sha = (await response.text()).trim();
+        if (!validSha(sha)) throw new Error("Could not determine the repository commit");
+
+        try {
+          localStorage.setItem(cacheKey, JSON.stringify({ sha: sha, time: Date.now() }));
+        } catch (_) {}
         return sha;
       }
 
-      let sha;
-      try {
-        sha = await latestSha();
-      } catch (error) {
-        console.warn("Using main instead of pinned commit:", error);
-        sha = "main";
-      }
-
-      const base = "https://cdn.jsdelivr.net/gh/" + REPO + "@" + sha + "/";
-
-      try {
-        const response = await fetch(base + "index.html", { cache: "no-store" });
-        if (!response.ok) throw new Error("HTTP " + response.status);
-
-        let html = await response.text();
-        const baseTag = '<base href="' + base + '">';
-
-        if (/<!doctype/i.test(html) || /^\s*<html/i.test(html)) {
-          html = html.replace(/<head([^>]*)>/i, "<head$1>" + baseTag);
-        } else {
-          html = "<!doctype html><html><head><meta charset=\"utf-8\">" + baseTag + "</head><body>" + html + "</body></html>";
+      async function launch() {
+        var sha;
+        try {
+          sha = await getExactCommit();
+        } catch (_) {
+          sha = "main";
         }
 
-        const blob = new Blob([html], { type: "text/html;charset=utf-8" });
-        const url = URL.createObjectURL(blob);
-        window.location.replace(url);
+        var base = "https://cdn.jsdelivr.net/gh/" + owner + "/" + repo + "@" + sha + "/";
+        var response = await fetch(base + "index.html", { cache: "no-store" });
+        if (!response.ok) throw new Error("index.html returned HTTP " + response.status);
+
+        var html = await response.text();
+        var search = location.search || "";
+        var hash = location.hash || "";
+
+        if (/<base\b/i.test(html)) {
+          html = html.replace(/<base\b[^>]*>/i,
+            '<base href="' + base + '">');
+        } else if (/<!doctype|<html/i.test(html)) {
+          html = html.replace(/<head([^>]*)>/i,
+            '<head$1><base href="' + base + '">');
+        } else {
+          html = "<!doctype html><html><head><meta charset=\"utf-8\"><base href=\"" +
+            base + "\"></head><body>" + html + "</body></html>";
+        }
+
+        // jsDelivr serves .html as plain text. Recreate it as a real text/html
+        // document, matching Sipher's and other CDN HTML game launchers.
+        var blob = new Blob([html], { type: "text/html;charset=utf-8" });
+        var blobUrl = URL.createObjectURL(blob);
+
+        if (search || hash) {
+          try {
+            var wrapper = document.createElement("script");
+            wrapper.textContent = "";
+          } catch (_) {}
+        }
+
+        window.location.replace(blobUrl);
+      }
+
+      try {
+        await launch();
       } catch (error) {
-        const message = document.createElementNS("http://www.w3.org/1999/xhtml", "div");
-        message.style.cssText = "width:100vw;height:100vh;display:grid;place-items:center;background:#111;color:#fff;font:16px sans-serif";
-        message.textContent = "Failed to load Geometry Dash: " + error.message;
-        document.documentElement.replaceChildren(message);
+        var box = document.getElementById("loading");
+        if (box) box.textContent = "Failed to load Geometry Dash: " + error.message;
+        console.error(error);
       }
     })();
   ]]></script>
