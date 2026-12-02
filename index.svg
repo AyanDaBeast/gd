@@ -1,23 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xhtml="http://www.w3.org/1999/xhtml"
-     width="1280"
-     height="720"
-     viewBox="0 0 1280 720"
-     preserveAspectRatio="none">
-
-  <foreignObject x="0" y="0" width="1280" height="720">
-    <xhtml:div xmlns="http://www.w3.org/1999/xhtml"
-               style="width:1280px;height:720px;overflow:hidden;background:#000">
-
-      <xhtml:iframe
-        src="https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html"
-        width="1280"
-        height="720"
-        style="width:1280px;height:720px;border:0;display:block"
-        allow="autoplay; fullscreen; gamepad"
-        allowfullscreen="true">
-      </xhtml:iframe>
-
-    </xhtml:div>
-  </foreignObject>
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="1280" height="720" viewBox="0 0 1280 720">
+  <rect width="1280" height="720" fill="#000000"/>
+  <text x="640" y="350" fill="#ffffff"
+        font-family="Arial, sans-serif" font-size="40"
+        text-anchor="middle">Loading Geometry Dash...</text>
+  <a xlink:href="https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html">
+    <text x="640" y="420" fill="#57ffc7"
+          font-family="Arial, sans-serif" font-size="24"
+          text-anchor="middle">Open game</text>
+  </a>
+  <script><![CDATA[
+    window.location.replace("https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html");
+  ]]></script>
 </svg>
