@@ -1,16 +1,38 @@
 <svg xmlns="http://www.w3.org/2000/svg"
-     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns:xhtml="http://www.w3.org/1999/xhtml"
      width="1280" height="720" viewBox="0 0 1280 720">
-  <rect width="1280" height="720" fill="#000000"/>
-  <text x="640" y="350" fill="#ffffff"
-        font-family="Arial, sans-serif" font-size="40"
-        text-anchor="middle">Loading Geometry Dash...</text>
-  <a xlink:href="https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html">
-    <text x="640" y="420" fill="#57ffc7"
-          font-family="Arial, sans-serif" font-size="24"
-          text-anchor="middle">Open game</text>
-  </a>
+  <foreignObject x="0" y="0" width="1280" height="720">
+    <xhtml:div xmlns="http://www.w3.org/1999/xhtml"
+               style="width:100%;height:100%;margin:0;background:#000;color:#fff;font:16px sans-serif">
+      <xhtml:div id="status" style="padding:24px">Loading Geometry Dash…</xhtml:div>
+      <xhtml:iframe id="game" title="Geometry Dash"
+                    style="display:none;width:100%;height:100%;border:0;position:absolute;inset:0;background:#000"
+                    allow="autoplay; fullscreen; gamepad"
+                    allowfullscreen="allowfullscreen"></xhtml:iframe>
+      <xhtml:a href="https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html"
+               style="display:none;color:#57ffc7" id="fallback">Open the game loader directly</xhtml:a>
+    </xhtml:div>
+  </foreignObject>
   <script><![CDATA[
-    window.location.replace("https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html");
+    (function () {
+      var gameUrl = 'https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html';
+      var status = document.getElementById('status');
+      var frame = document.getElementById('game');
+      var fallback = document.getElementById('fallback');
+      fetch(gameUrl)
+        .then(function (response) {
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          return response.text();
+        })
+        .then(function (html) {
+          frame.srcdoc = html;
+          frame.style.display = 'block';
+          status.style.display = 'none';
+        })
+        .catch(function (error) {
+          status.textContent = 'Could not load the game: ' + error.message;
+          fallback.style.display = 'inline';
+        });
+    })();
   ]]></script>
 </svg>
