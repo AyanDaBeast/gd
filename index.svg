@@ -14,23 +14,35 @@
   </foreignObject>
   <script><![CDATA[
     (function () {
-      var source = 'https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@b37ee7ef9c44a408a4b4ccd721c84ec231f2f834/gdwasm.html';
+      var sources = [
+        'https://raw.githubusercontent.com/Moonwalkergd-git/Geometry-Dash-Web-Port/main/gdwasm.html',
+        'https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html'
+      ];
       var status = document.getElementById('status');
       var frame = document.getElementById('game');
+      var lastError;
 
-      fetch(source)
-        .then(function (response) {
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          return response.text();
-        })
-        .then(function (html) {
-          frame.srcdoc = html;
-          frame.style.display = 'block';
-          status.style.display = 'none';
-        })
-        .catch(function (error) {
-          status.textContent = 'Failed to load game: ' + error.message;
-        });
+      function trySource(index) {
+        if (index >= sources.length) {
+          status.textContent = 'Could not load loader: ' + (lastError || 'all sources failed');
+          return;
+        }
+        fetch(sources[index], {cache: 'no-cache'})
+          .then(function (response) {
+            if (!response.ok) throw new Error('HTTP ' + response.status + ' from ' + sources[index]);
+            return response.text();
+          })
+          .then(function (html) {
+            frame.srcdoc = html;
+            frame.style.display = 'block';
+            status.style.display = 'none';
+          })
+          .catch(function (error) {
+            lastError = error.message;
+            trySource(index + 1);
+          });
+      }
+      trySource(0);
     })();
   ]]></script>
 </svg>
