@@ -1,51 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
-  <defs>
-    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#10172a"/>
-      <stop offset="1" stop-color="#05070d"/>
-    </linearGradient>
-    <linearGradient id="cube" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#7cffcb"/>
-      <stop offset="1" stop-color="#00c9a7"/>
-    </linearGradient>
-    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
-      <feGaussianBlur stdDeviation="8" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-
-  <rect width="1200" height="630" fill="url(#bg)"/>
-  <g opacity=".14" fill="#55ffe4">
-    <rect x="0" y="520" width="1200" height="110"/>
-    <path d="M0 520L80 440 160 520 240 440 320 520 400 440 480 520
-             560 440 640 520 720 440 800 520 880 440 960 520
-             1040 440 1120 520 1200 440V520H0Z"/>
-  </g>
-
-  <g transform="translate(145 165)" filter="url(#glow)">
-    <rect x="0" y="0" width="220" height="220" rx="24"
-          fill="#09131d" stroke="#57ffc7" stroke-width="14"/>
-    <rect x="38" y="38" width="144" height="144" rx="12"
-          fill="url(#cube)" stroke="#eafff8" stroke-width="8"/>
-    <rect x="70" y="72" width="80" height="68" rx="8" fill="#12352f"/>
-    <path d="M58 178L110 126 162 178Z"
-          fill="#eafff8"/>
-  </g>
-
-  <g transform="translate(430 180)">
-    <text x="0" y="70" fill="#ffffff" font-family="Impact,Arial Black,sans-serif"
-          font-size="82" letter-spacing="2">GEOMETRY DASH</text>
-    <text x="4" y="150" fill="#57ffc7" font-family="Arial,sans-serif"
-          font-size="38" font-weight="700" letter-spacing="7">WEBPORT</text>
-    <rect x="4" y="188" width="520" height="8" rx="4" fill="#57ffc7"/>
-  </g>
-
-  <g fill="#57ffc7" opacity=".7">
-    <circle cx="1040" cy="120" r="7"/>
-    <circle cx="1090" cy="95" r="4"/>
-    <circle cx="1125" cy="155" r="5"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xhtml="http://www.w3.org/1999/xhtml"
+     width="100%" height="100%"
+     viewBox="0 0 1280 720"
+     preserveAspectRatio="none">
+  <foreignObject x="0" y="0" width="1280" height="720">
+    <xhtml:iframe
+      xmlns="http://www.w3.org/1999/xhtml"
+      src="https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html"
+      width="100%"
+      height="100%"
+      style="border:0"
+      allow="autoplay; fullscreen"
+      allowfullscreen="true">
+    </xhtml:iframe>
+  </foreignObject>
 </svg>
