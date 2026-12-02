@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xhtml="http://www.w3.org/1999/xhtml"
+     width="100%" height="100%" viewBox="0 0 1280 720">
+  <title>HTML Runner</title>
+  <foreignObject x="0" y="0" width="100%" height="100%">
+    <xhtml:div xmlns="http://www.w3.org/1999/xhtml" id="status"
+      style="width:100vw;height:100vh;display:flex;align-items:center;justify-content:center;margin:0;background:#111;color:#fff;font:18px sans-serif">
+      Loading...
+    </xhtml:div>
+  </foreignObject>
+  <script><![CDATA[
+    (async function () {
+      "use strict";
+
+      var owner = "AyanDaBeast";
+      var repo = "gd";
+      var branch = "main";
+      var file = "index.html";
+      var status = document.getElementById("status");
+
+      function showError(error) {
+        if (status) status.textContent = "Could not launch " + file + ": " + error.message;
+        console.error(error);
+      }
+
+      try {
+        var commitResponse = await fetch(
+          "https://api.github.com/repos/" + owner + "/" + repo + "/commits/" + branch,
+          { cache: "no-store", headers: { "Accept": "application/vnd.github.sha" } }
+        );
+        var commit = commitResponse.ok ? (await commitResponse.text()).trim() : branch;
+        if (!/^(?:[0-9a-f]{40}|main)$/i.test(commit)) commit = branch;
+
+        var base = "https://cdn.jsdelivr.net/gh/" + owner + "/" + repo + "@" + commit + "/";
+        var response = await fetch(base + file, { cache: "no-store" });
+        if (!response.ok) throw new Error(file + " returned HTTP " + response.status);
+
+        var html = await response.text();
+        var baseTag = '<base href="' + base + '">';
+        if (/<base\b/i.test(html)) {
+          html = html.replace(/<base\b[^>]*>/i, baseTag);
+        } else if (/<head\b[^>]*>/i.test(html)) {
+          html = html.replace(/<head\b([^>]*)>/i, "<head$1>" + baseTag);
+        } else {
+          html = "<!doctype html><html><head><meta charset=\"utf-8\">" + baseTag +
+            "</head><body>" + html + "</body></html>";
+        }
+
+        // Serve the fetched markup as an HTML document rather than as plain text.
+        var blobUrl = URL.createObjectURL(new Blob([html], { type: "text/html;charset=utf-8" }));
+        window.location.replace(blobUrl + (location.search || "") + (location.hash || ""));
+      } catch (error) {
+        showError(error);
+      }
+    })();
+  ]]></script>
+</svg>
