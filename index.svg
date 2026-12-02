@@ -4,58 +4,11 @@
      width="100%" height="100%" viewBox="0 0 1280 720">
   <title>Geometry Dash</title>
   <foreignObject x="0" y="0" width="1280" height="720">
-    <xhtml:div xmlns="http://www.w3.org/1999/xhtml"
-               style="position:fixed;inset:0;margin:0;background:#000;overflow:hidden">
-      <xhtml:iframe id="game"
-                    title="Geometry Dash"
-                    style="position:absolute;inset:0;width:100%;height:100%;border:0;display:none"
-                    allow="autoplay; fullscreen; gamepad"
-                    allowfullscreen="true"></xhtml:iframe>
-      <xhtml:div id="loading"
-                 style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:white;font:700 24px monospace;background:#000">
-        Loading Geometry Dash...
-      </xhtml:div>
-    </xhtml:div>
+    <xhtml:iframe
+      xmlns="http://www.w3.org/1999/xhtml"
+      src="https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@b37ee7ef9c44a408a4b4ccd721c84ec231f2f834/gdwasm.html"
+      style="position:fixed;inset:0;width:100%;height:100%;border:0;background:#000"
+      allow="autoplay; fullscreen; gamepad"
+      allowfullscreen="true"></xhtml:iframe>
   </foreignObject>
-  <script><![CDATA[
-    (function () {
-      "use strict";
-
-      var frame = document.getElementById("game");
-      var loading = document.getElementById("loading");
-      var sources = [
-        "https://raw.githubusercontent.com/Moonwalkergd-git/Geometry-Dash-Web-Port/main/gdwasm.html",
-        "https://cdn.jsdelivr.net/gh/Moonwalkergd-git/Geometry-Dash-Web-Port@main/gdwasm.html"
-      ];
-
-      function fail(error) {
-        loading.textContent = "Failed to load game: " + error;
-      }
-
-      function load(index) {
-        if (index >= sources.length) {
-          fail("all loader sources failed");
-          return;
-        }
-
-        fetch(sources[index], { cache: "no-store" })
-          .then(function (response) {
-            if (!response.ok) {
-              throw new Error("HTTP " + response.status + " from " + sources[index]);
-            }
-            return response.text();
-          })
-          .then(function (html) {
-            frame.srcdoc = html;
-            frame.style.display = "block";
-            loading.style.display = "none";
-          })
-          .catch(function (error) {
-            load(index + 1);
-          });
-      }
-
-      load(0);
-    })();
-  ]]></script>
 </svg>
